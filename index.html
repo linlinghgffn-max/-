@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>性能工具箱 · GPU直驱ADB面板</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0b111a;
+            color: #e6e6e6;
+            font-family: "Segoe UI", sans-serif;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #121a29;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #1e2a3e;
+        }
+        h1 {
+            color: #00e676;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        h2 {
+            color: #81c784;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        code {
+            display: block;
+            background: #0a0f18;
+            padding: 12px;
+            border-radius: 8px;
+            color: #00ff99;
+            font-family: Consolas, monospace;
+            margin: 10px 0;
+            user-select: all;
+        }
+        .tip {
+            color: #aaa;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>⚡ vivo S15e 性能工具箱</h1>
+    <div class="tip">Exynos 1080 · GPU最大化 · 直驱供电 · ADB指令合集</div>
+
+    <div class="card">
+        <h2>🎮 GPU性能最大化（ADB）</h2>
+        <code>
+adb shell settings put global game_mode 1
+adb shell settings put global high_perf_mode 1
+adb shell settings put system force_gpu_rendering 1
+adb shell settings put global disable_hw_overlays 1
+adb shell settings put global msaa 1
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>🔋 直驱供电（充电不降频）</h2>
+        <code>
+adb shell settings put global vivo_battery_direct_charge 1
+        </code>
+        <div class="tip">必须插充电器才生效</div>
+    </div>
+
+    <div class="card">
+        <h2>🔥 游戏直驱增强模式</h2>
+        <code>
+adb shell setprop persist.vivo.game_bypass_charge_flag 1
+adb shell setprop persist.vivo.game_bypass_charge_support 1
+        </code>
+    </div>
+
+    <div class="card">
+        <h2>🛑 恢复默认设置</h2>
+        <code>
+adb shell settings put global game_mode 0
+adb shell settings put global high_perf_mode 0
+adb shell settings put system force_gpu_rendering 0
+adb shell settings put global disable_hw_overlays 0
+adb shell settings put global vivo_battery_direct_charge 0
+        </code>
+    </div>
+
+    <div class="tip" style="text-align:center; margin-top:30px;">
+        点击代码即可全选 · 适合adb / shizuku使用
+    </div>
+
+</body>
+</html>
